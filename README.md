@@ -1,68 +1,59 @@
-# Workshop Starter Project
+# Wasally
 
-A starting point for building a small full-stack web app in JavaScript:
+A student marketplace where students request or offer items and services, free or for a small fee (0 to 50 EGP).
 
-- `backend/`: a Node.js + Express API
-- `frontend/`: a React app built with Vite
+Built at the **AI-Powered Software Engineering** workshop at the German International University (GIU), with an AI coding agent, starting from the workshop's starter template.
 
-It doesn't do anything app-specific yet. The page shows a title and whether the frontend can reach the backend. The rest is yours to build.
+![Home page](docs/wasally-home.png)
 
-## Before you build
+## Features
 
-Fill in the **Project** section of both of these files:
+- Browse requests and offers
+- Search, filter by type and category, and sort
+- View listing details and public contact information
+- Create listings; edit and delete offers
+- Accept or reject requests
+- Light and dark mode
 
-- `backend/CLAUDE.md`
-- `frontend/CLAUDE.md`
+## Tech stack
 
-They describe your app: its name, data, screens and API endpoints. Claude Code reads them and follows them. The endpoint list in `backend/CLAUDE.md` is the source of truth for the API.
+- **Frontend:** React, Vite, plain CSS
+- **Backend:** Node.js, Express
+- **Tests:** `node:test` and Supertest
 
-## Requirement
+## Run it
 
-[Node.js](https://nodejs.org/) LTS (version 22 or newer). Check yours with `node -v`.
-
-## Install and run
-
-You need **two terminals**, both opened in the project's root folder. Leave both running.
-
-**Terminal 1: backend**
+Requires Node.js 22 or newer. Use two terminals.
 
 ```bash
+# Terminal 1
 cd backend
 npm install
 npm run dev
 ```
 
-You should see `Server listening on http://localhost:3001`.
-
-**Terminal 2: frontend**
-
 ```bash
+# Terminal 2
 cd frontend
 npm install
 npm run dev
 ```
 
-Open http://localhost:5173. You should see **My App** and **Backend: connected**. If it says **Backend: not reachable**, check that terminal 1 is still running, then reload the page.
+Then open http://localhost:5173.
 
-Press `Ctrl+C` in a terminal to stop its server. You only need `npm install` the first time.
+Run the backend tests with `npm test` inside `backend`.
 
-## Tests and checks
+## API
 
-Backend tests:
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/api/listings` | List all (`?type=`, `?category=`) |
+| GET | `/api/listings/:id` | Get one |
+| POST | `/api/listings` | Create |
+| PUT | `/api/listings/:id` | Update |
+| DELETE | `/api/listings/:id` | Delete |
 
-```bash
-cd backend
-npm test
-```
+## Limitations
 
-The frontend has no automated tests. Check it with:
-
-```bash
-cd frontend
-npm run lint
-npm run build
-```
-
-## Your data is temporary
-
-There is no database. All data is kept in memory, so it **resets every time the backend restarts**. With `npm run dev`, that includes every time you save a backend file that the server uses. This is expected.
+- Data is kept in memory and resets when the backend restarts
+- No accounts or authentication
